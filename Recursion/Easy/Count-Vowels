@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int countVowels(string str , int idx){ // countVowels is used because count is already an function used in C++
+    if(idx == -1)
+    {
+        return 0;
+    }
+
+char ch = tolower(str[idx]); // This makes uppercase to lowercase 
+if(ch == 'a' ||ch == 'e'|| ch == 'i' || ch == 'o' || ch == 'u')
+{
+    return 1 + countVowels(str , idx -1);
+}
+   return countVowels(str , idx-1);
+
+// Removing else if fine because it checks the condition and if not I just return Not adding 1 +
+
+}
+
+int main(){
+
+string str;
+cout << "Enter a string : " << endl;
+getline(cin , str); // this makes the user to make spaces in the string entered
+
+
+cout << "No of vowels present : " << countVowels(str , str.size() -1) << endl;
+    return 0;
+}
